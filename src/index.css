@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@theme {
+  --color-atm-body: #2c3e50;
+  --color-atm-bezel: #34495e;
+  --color-screen-bg: #0a192f;
+  --color-screen-glow: #00d4ff;
+  --color-button-metallic: #7f8c8d;
+  --color-button-active: #95a5a6;
+  --color-keypad-bg: #1a1a1a;
+  --color-text-primary: #00ffcc;
+  --color-text-error: #ff4757;
+}
+
+:root {
+  --atm-body: #2c3e50;
+  --atm-bezel: #34495e;
+  --screen-bg: #0a192f;
+  --screen-glow: #00d4ff;
+  --button-metallic: #7f8c8d;
+  --button-active: #95a5a6;
+  --keypad-bg: #1a1a1a;
+  --text-primary: #00ffcc;
+  --text-error: #ff4757;
+}
+
+body {
+  background-color: #121212;
+  color: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.custom-text-shadow {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+.card-slot::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 6px;
+  background: #27ae60;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #2ecc71;
+}
