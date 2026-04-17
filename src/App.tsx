@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Building2, Fingerprint } from 'lucide-react';
 
@@ -32,6 +32,27 @@ export default function App() {
   const [isCashTaken, setIsCashTaken] = useState(true);
   const [isCardEjecting, setIsCardEjecting] = useState(false);
   const [isUpiFlow, setIsUpiFlow] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const updateScale = () => {
+      if (!containerRef.current) return;
+      containerRef.current.style.transform = 'scale(1)';
+      const rect = containerRef.current.getBoundingClientRect();
+      const padding = 16; // To leave some space around
+      
+      const widthScale = (window.innerWidth - padding) / rect.width;
+      const heightScale = (window.innerHeight - padding) / rect.height;
+      
+      const newScale = Math.min(1, widthScale, heightScale);
+      containerRef.current.style.transform = `scale(${newScale})`;
+    };
+
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
 
   const correctPin = '1234';
 
@@ -272,23 +293,23 @@ export default function App() {
     return false;
   };
 
-  const SidebarActionLeft = ({ text, subtext }: { text: string, subtext?: string }) => (
-    <div className="flex items-center group-hover:text-white transition-colors duration-200 justify-between w-[140px] md:w-[180px]">
-      <div className="text-xl hidden md:flex items-center justify-start w-5 text-text-primary">◀</div>
-      <div className="flex flex-col text-left flex-1 ml-1 md:ml-3">
-         <span className="text-sm md:text-base tracking-wide text-white uppercase font-bold">{text}</span>
-         {subtext && <span className="text-xs md:text-[13px] opacity-90 text-text-primary tracking-wide mt-0.5">{subtext}</span>}
+    const SidebarActionLeft = ({ text, subtext }: { text: string, subtext?: string }) => (
+    <div className="flex items-center group-hover:text-white transition-colors duration-200 justify-between w-[140px] w-[180px]">
+      <div className="text-2xl flex items-center justify-start w-5 text-text-primary">◀</div>
+      <div className="flex flex-col text-left flex-1 ml-1 ml-3">
+         <span className="text-lg tracking-wide text-white uppercase font-bold">{text}</span>
+         {subtext && <span className="text-base opacity-90 text-text-primary tracking-wide mt-0.5">{subtext}</span>}
       </div>
     </div>
   );
 
-  const SidebarActionRight = ({ text, subtext, isCancel = false }: { text: string, subtext?: string, isCancel?: boolean }) => (
-    <div className="flex items-center group-hover:text-white transition-colors duration-200 justify-between w-[140px] md:w-[180px]">
-      <div className={`flex flex-col text-left flex-1 pl-2 md:pl-4 ${isCancel ? 'text-[#ff4757]' : 'text-white'}`}>
-         <span className="text-sm md:text-base tracking-wide uppercase font-bold">{text}</span>
-         {subtext && <span className={`text-xs md:text-[13px] opacity-90 tracking-wide mt-0.5 ${isCancel ? '' : 'text-text-primary'}`}>{subtext}</span>}
+    const SidebarActionRight = ({ text, subtext, isCancel = false }: { text: string, subtext?: string, isCancel?: boolean }) => (
+    <div className="flex items-center group-hover:text-white transition-colors duration-200 justify-between w-[140px] w-[180px]">
+      <div className={`flex flex-col text-left flex-1 pl-2 pl-4 ${isCancel ? 'text-[#ff4757]' : 'text-white'}`}>
+         <span className="text-lg tracking-wide uppercase font-bold">{text}</span>
+         {subtext && <span className={`text-base opacity-90 tracking-wide mt-0.5 ${isCancel ? '' : 'text-text-primary'}`}>{subtext}</span>}
       </div>
-      <div className={`text-xl hidden md:flex items-center justify-end w-5 mr-1 md:mr-0 ${isCancel ? 'text-[#ff4757]' : 'text-text-primary'}`}>▶</div>
+      <div className={`text-2xl flex items-center justify-end w-5 mr-1 mr-0 ${isCancel ? 'text-[#ff4757]' : 'text-text-primary'}`}>▶</div>
     </div>
   );
 
@@ -297,24 +318,24 @@ export default function App() {
       case 1:
         return (
           <div className="w-full h-full relative flex flex-col items-center justify-center">
-            <div className="absolute -top-4 md:-top-6 flex flex-col items-center text-center z-0 w-full">
-              <Building2 className="w-8 h-8 md:w-10 md:h-10 mb-2 md:mb-3 text-text-primary drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] mx-auto" />
-              <h2 className="text-xl md:text-2xl mb-1 tracking-[3px] font-bold text-white leading-none">
+            <div className="absolute -top-4 -top-6 flex flex-col items-center text-center z-0 w-full">
+              <Building2 className="w-8 h-8 w-10 h-10 mb-2 mb-3 text-text-primary drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] mx-auto" />
+              <h2 className="text-3xl mb-1 tracking-[3px] font-bold text-white leading-none">
                 BHARAT TRUST BANK
               </h2>
-              <h3 className="text-[10px] md:text-xs mb-3 md:mb-4 tracking-[3px] opacity-90 text-text-primary leading-none">
+              <h3 className="text-[10px] text-sm mb-3 mb-4 tracking-[3px] opacity-90 text-text-primary leading-none">
                 भारत ट्रस्ट बैंक
               </h3>
               <div className="w-16 h-0.5 bg-text-primary/30 my-2 mx-auto"></div>
-              <p className="text-base md:text-lg font-bold text-white mb-0.5 uppercase tracking-widest mt-1">
+              <p className="text-xl font-bold text-white mb-0.5 uppercase tracking-widest mt-1">
                 Select Login Method
               </p>
-              <p className="text-xs md:text-sm opacity-90 uppercase tracking-widest text-text-primary mt-1">
+              <p className="text-sm md:text-base opacity-90 uppercase tracking-widest text-text-primary mt-1">
                 लॉगिन विधि चुनें
               </p>
             </div>
             
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[460px] py-6 px-2 md:px-3 flex flex-col justify-between pointer-events-none z-10 mt-[30px]">
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[460px] py-6 px-2 px-3 flex flex-col justify-between pointer-events-none z-10 mt-[30px]">
                {/* Row 1: L1, R1 */}
                <div className="flex justify-between w-full h-[40px] items-center">
                  <div>{isEnabledLeft('L1') && <SidebarActionLeft text="N/A" />}</div>
@@ -341,29 +362,29 @@ export default function App() {
       case 2:
         return (
           <div className="flex flex-col items-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl md:text-2xl mb-2 uppercase tracking-[2px]">Enter PIN</h2>
-            <p className="opacity-80 text-sm">पिन दर्ज करें</p>
+            <h2 className="text-3xl mb-2 uppercase tracking-[2px]">Enter PIN</h2>
+            <p className="opacity-80 text-base">पिन दर्ज करें</p>
             <div className="text-[2.5rem] tracking-[15px] my-5 text-white h-12 flex items-center">
               {[0, 1, 2, 3].map((i) => (i < pin.length ? '*' : '_')).join('')}
             </div>
             {error ? (
-              <p className="text-text-error text-sm mt-2">{error}</p>
+              <p className="text-text-error text-base mt-2">{error}</p>
             ) : (
-              <p className="text-text-error text-sm mt-2 opacity-0">Placeholder</p>
+              <p className="text-text-error text-base mt-2 opacity-0">Placeholder</p>
             )}
-            <p className="text-xs mt-8 opacity-80">(Default PIN: 1234)</p>
+            <p className="text-sm mt-8 opacity-80">(Default PIN: 1234)</p>
           </div>
         );
       case 3:
         return (
           <div className="w-full h-full relative flex flex-col items-center justify-center">
-            <div className="absolute top-0 md:top-2 flex flex-col items-center text-center z-0 w-full">
-              <h2 className="text-lg md:text-xl mb-0.5 uppercase tracking-[2px] font-bold text-white leading-none">Select Option</h2>
+            <div className="absolute top-0 top-2 flex flex-col items-center text-center z-0 w-full">
+              <h2 className="text-2xl mb-0.5 uppercase tracking-[2px] font-bold text-white leading-none">Select Option</h2>
               <p className="text-[10px] opacity-90 tracking-[2px] text-text-primary leading-none mt-1 mb-1.5">विकल्प चुनें</p>
               <div className="w-12 h-0.5 bg-text-primary/30"></div>
             </div>
             
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[460px] py-6 px-2 md:px-3 flex flex-col justify-between pointer-events-none z-10 mt-[30px]">
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[460px] py-6 px-2 px-3 flex flex-col justify-between pointer-events-none z-10 mt-[30px]">
                {/* Row 1: L1, R1 */}
                <div className="flex justify-between w-full h-[40px] items-center">
                  <div>{isEnabledLeft('L1') && <SidebarActionLeft text="Balance" subtext="शेष राशि" />}</div>
@@ -390,17 +411,17 @@ export default function App() {
       case 4:
         return (
           <div className="flex flex-col items-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-1 uppercase tracking-[2px] text-center">Amount</h2>
-            <p className="opacity-80 text-sm mb-4">राशि दर्ज करें</p>
-            <div className="text-4xl my-4 border-b-2 border-text-primary px-8 pb-3 text-text-primary bg-[#00ffcc]/5 rounded-t">
+            <h2 className="text-2xl mb-1 uppercase tracking-[2px] text-center">Amount</h2>
+            <p className="opacity-80 text-base mb-4">राशि दर्ज करें</p>
+            <div className="text-5xl my-4 border-b-2 border-text-primary px-8 pb-3 text-text-primary bg-[#00ffcc]/5 rounded-t">
               ₹ <span id="amount-val">{amount || '0'}</span>
             </div>
             {error ? (
-              <p className="text-text-error text-sm mt-2">{error}</p>
+              <p className="text-text-error text-base mt-2">{error}</p>
             ) : (
-              <p className="text-text-error text-sm mt-2 opacity-0">Placeholder</p>
+              <p className="text-text-error text-base mt-2 opacity-0">Placeholder</p>
             )}
-            <p className="text-xs mt-6 opacity-80 text-center">
+            <p className="text-sm mt-6 opacity-80 text-center">
               Notes available: ₹100, ₹200, ₹500
             </p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
@@ -411,7 +432,7 @@ export default function App() {
       case 5:
         return (
           <div className="flex flex-col items-center text-center">
-            <h2 className="text-xl mb-4 uppercase tracking-[2px]">Processing</h2>
+            <h2 className="text-2xl mb-4 uppercase tracking-[2px]">Processing</h2>
             {isCardInserted ? (
               <>
                 <p className="opacity-80 mb-2">Please do not remove your card</p>
@@ -429,42 +450,42 @@ export default function App() {
       case 6:
         return (
           <div className="flex flex-col items-center text-center h-[460px] justify-center">
-            <h2 className="text-xl mb-1 uppercase tracking-[2px] text-[#2ecc71]">
+            <h2 className="text-2xl mb-1 uppercase tracking-[2px] text-[#2ecc71]">
               Transaction Successful
             </h2>
-            <p className="opacity-80 text-xs mb-2 text-[#2ecc71]">लेन-देन सफल रहा</p>
+            <p className="opacity-80 text-sm mb-2 text-[#2ecc71]">लेन-देन सफल रहा</p>
             {isUpiFlow ? (
-              <h1 className="my-2 text-xl md:text-2xl font-bold tracking-[2px] text-[#2ecc71] animate-[pulse_1s_infinite]">
+              <h1 className="my-2 text-3xl font-bold tracking-[2px] text-[#2ecc71] animate-[pulse_1s_infinite]">
                 FUNDS SENT TO MOBILE
               </h1>
             ) : (
-              <h1 className="my-2 text-2xl md:text-3xl font-bold tracking-[2px] text-[#2ecc71] animate-[pulse_1s_infinite]">
+              <h1 className="my-2 text-3xl md:text-4xl font-bold tracking-[2px] text-[#2ecc71] animate-[pulse_1s_infinite]">
                 PLEASE COLLECT CASH
               </h1>
             )}
             <div className="bg-[#1a1a1a] p-4 rounded-lg border border-[#333] my-2 w-full max-w-[250px] shadow-inner">
               <p className="text-[0.65rem] opacity-80 mb-1 uppercase tracking-wider">Available Balance</p>
-              <p className="text-xl font-mono text-white">₹{balance.toFixed(2)}</p>
+              <p className="text-2xl font-mono text-white">₹{balance.toFixed(2)}</p>
             </div>
             {!isCashTaken && !isUpiFlow && (
                <>
-                 <p className="text-xs text-[#f1c40f] mt-4 uppercase animate-pulse tracking-widest">Collect cash below ↓</p>
+                 <p className="text-sm text-[#f1c40f] mt-4 uppercase animate-pulse tracking-widest">Collect cash below ↓</p>
                  <p className="text-[10px] text-[#f1c40f] uppercase tracking-widest">नीचे से नकद प्राप्त करें ↓</p>
                </>
             )}
             {isUpiFlow && (
-               <p className="text-xs text-[#2ecc71] mt-4 uppercase animate-pulse tracking-widest">Check your UPI app</p>
+               <p className="text-sm text-[#2ecc71] mt-4 uppercase animate-pulse tracking-widest">Check your UPI app</p>
             )}
           </div>
         );
       case 7:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px]">Available Balance</h2>
-            <p className="opacity-80 text-sm mb-6">उपलब्ध शेष राशि</p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px]">Available Balance</h2>
+            <p className="opacity-80 text-base mb-6">उपलब्ध शेष राशि</p>
             
             <div className="bg-[#1a1a1a] p-6 rounded-lg border border-[#333] w-full max-w-[280px] shadow-inner mb-6">
-              <p className="text-3xl font-mono text-white">₹{balance.toFixed(2)}</p>
+              <p className="text-4xl font-mono text-white">₹{balance.toFixed(2)}</p>
             </div>
             
             <p className="text-[10px] uppercase tracking-widest text-[#2ecc71] opacity-80 mt-2">Please press back / कृपया पीछे जाएँ</p>
@@ -477,8 +498,8 @@ export default function App() {
       case 8:
         return (
           <div className="flex flex-col items-center w-full relative h-[460px] justify-start py-8">
-            <h2 className="text-xl mb-1 uppercase tracking-[2px]">Mini Statement</h2>
-            <div className="bg-white/5 border border-white/10 w-full mt-4 p-4 rounded text-left font-mono text-xs max-h-[160px] overflow-y-auto">
+            <h2 className="text-2xl mb-1 uppercase tracking-[2px]">Mini Statement</h2>
+            <div className="bg-white/5 border border-white/10 w-full mt-4 p-4 rounded text-left font-mono text-sm max-h-[160px] overflow-y-auto">
               <div className="flex justify-between border-b border-white/20 pb-2 mb-2 font-bold">
                 <span>Date</span>
                 <span>Type</span>
@@ -498,12 +519,12 @@ export default function App() {
       case 10:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#00d4ff]">UPI Checkout</h2>
-            <p className="opacity-80 text-sm mb-4">स्कैन करके नकद निकालें</p>
+            <h2 className="text-2xl mb-4 uppercase tracking-[2px] text-[#00d4ff]">UPI Checkout</h2>
+            <p className="opacity-80 text-base mb-4">स्कैन करके नकद निकालें</p>
             <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white p-2 rounded-lg mb-4 shadow-[0_0_15px_rgba(0,212,255,0.4)]">
                <div className="w-[100px] h-[100px] bg-[repeating-conic-gradient(#000_0_25%,#fff_0_50%)] bg-[length:10px_10px] border-4 border-white"></div>
             </motion.div>
-            <p className="text-xs opacity-70 animate-pulse">Scan using your UPI app</p>
+            <p className="text-sm opacity-70 animate-pulse">Scan using your UPI app</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -512,11 +533,11 @@ export default function App() {
       case 101:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-8 uppercase tracking-[2px] text-[#00d4ff]">UPI Checkout</h2>
+            <h2 className="text-2xl mb-8 uppercase tracking-[2px] text-[#00d4ff]">UPI Checkout</h2>
             <div className="text-[#00d4ff] animate-spin mb-6">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             </div>
-            <p className="text-sm opacity-90 animate-pulse">Waiting for confirmation...</p>
+            <p className="text-base opacity-90 animate-pulse">Waiting for confirmation...</p>
             <p className="text-[10px] opacity-70 mt-2">पुष्टिकरण की प्रतीक्षा है</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
@@ -526,19 +547,19 @@ export default function App() {
       case 102:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-8 uppercase tracking-[2px] text-[#2ecc71]">UPI Verified</h2>
+            <h2 className="text-2xl mb-8 uppercase tracking-[2px] text-[#2ecc71]">UPI Verified</h2>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#2ecc71] mb-6 bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30">
               <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </motion.div>
-            <p className="text-base opacity-90 font-bold tracking-wider text-[#2ecc71]">SUCCESSFUL</p>
+            <p className="text-lg opacity-90 font-bold tracking-wider text-[#2ecc71]">SUCCESSFUL</p>
             <p className="text-[10px] opacity-70 mt-2 text-[#2ecc71]">सफल</p>
           </div>
         );
       case 11:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
-            <p className="opacity-80 text-sm mb-6">Place your finger on the scanner<br/><span className="text-[10px] opacity-80">स्कैनर पर अपनी उंगली रखें</span></p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
+            <p className="opacity-80 text-base mb-6">Place your finger on the scanner<br/><span className="text-[10px] opacity-80">स्कैनर पर अपनी उंगली रखें</span></p>
             <button 
               onClick={() => { playInteract(); setStep(111); }}
               className="text-[#2ecc71] animate-pulse hover:scale-110 transition-transform cursor-pointer bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30 shadow-[0_0_15px_rgba(46,204,113,0.3)]"
@@ -554,7 +575,7 @@ export default function App() {
       case 111:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
+            <h2 className="text-2xl mb-6 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
             <div className="relative mb-4">
               <div className="text-[#2ecc71] opacity-50 p-5 rounded-full bg-[#2ecc71]/5 border border-[#2ecc71]/10">
                 <Fingerprint className="w-[70px] h-[70px]" strokeWidth={1.5} />
@@ -565,7 +586,7 @@ export default function App() {
                 transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
               />
             </div>
-            <p className="text-sm opacity-90 animate-pulse text-[#00ffcc]">Scanning...</p>
+            <p className="text-base opacity-90 animate-pulse text-[#00ffcc]">Scanning...</p>
             <p className="text-[10px] opacity-70 mt-2 text-[#00ffcc]">स्कैन हो रहा है...</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
@@ -575,31 +596,31 @@ export default function App() {
       case 112:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-8 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
+            <h2 className="text-2xl mb-8 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
             <div className="text-[#2ecc71] animate-spin mb-6">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
             </div>
-            <p className="text-sm opacity-90 animate-pulse">Verifying with bank server...</p>
+            <p className="text-base opacity-90 animate-pulse">Verifying with bank server...</p>
             <p className="text-[10px] opacity-70 mt-2">सत्यापित हो रहा है</p>
           </div>
         );
       case 113:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#2ecc71]">Authentication Successful</h2>
+            <h2 className="text-2xl mb-4 uppercase tracking-[2px] text-[#2ecc71]">Authentication Successful</h2>
             <p className="text-[10px] mb-6 opacity-70 uppercase tracking-widest text-[#2ecc71]">प्रमाणीकरण सफल</p>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#2ecc71] mb-6 bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30">
               <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
             </motion.div>
-            <p className="text-base opacity-90 font-bold tracking-wider text-[#2ecc71]">LOGIN COMPLETE</p>
+            <p className="text-lg opacity-90 font-bold tracking-wider text-[#2ecc71]">LOGIN COMPLETE</p>
             <p className="text-[10px] opacity-70 uppercase tracking-widest text-[#2ecc71]">लॉगिन पूरा हुआ</p>
           </div>
         );
       case 12:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
-            <p className="opacity-80 text-sm mb-10">बोलकर सहायता प्राप्त करें</p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
+            <p className="opacity-80 text-base mb-10">बोलकर सहायता प्राप्त करें</p>
             <div className="flex space-x-2 items-center justify-center h-16">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div 
@@ -609,7 +630,7 @@ export default function App() {
                 ></div>
               ))}
             </div>
-            <p className="text-xs opacity-70 mt-10 animate-pulse text-[#f1c40f]">Listening... / सुन रहा है...</p>
+            <p className="text-sm opacity-70 mt-10 animate-pulse text-[#f1c40f]">Listening... / सुन रहा है...</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -618,8 +639,8 @@ export default function App() {
       case 120:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
-            <p className="opacity-80 text-sm mb-10">बोलकर सहायता प्राप्त करें</p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
+            <p className="opacity-80 text-base mb-10">बोलकर सहायता प्राप्त करें</p>
             <div className="flex space-x-2 items-center justify-center h-16">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div 
@@ -629,7 +650,7 @@ export default function App() {
                 ></div>
               ))}
             </div>
-            <p className="text-xs opacity-90 mt-10 text-[#f1c40f]">"I want to withdraw cash" / "मुझे पैसे निकालने हैं"</p>
+            <p className="text-sm opacity-90 mt-10 text-[#f1c40f]">"I want to withdraw cash" / "मुझे पैसे निकालने हैं"</p>
             <p className="text-[10px] text-[#f1c40f] uppercase tracking-widest mt-4">Speak your transaction / अपना लेन-देन बोलें</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
@@ -639,9 +660,9 @@ export default function App() {
       case 121:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
+            <h2 className="text-2xl mb-6 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
             <div className="mt-8 w-[40px] h-[40px] border-[4px] border-white/10 border-t-[#f1c40f] rounded-full animate-spin"></div>
-            <p className="text-sm opacity-90 mt-8 text-[#f1c40f] animate-pulse">Processing command... / कमांड प्रोसेस हो रहा है...</p>
+            <p className="text-base opacity-90 mt-8 text-[#f1c40f] animate-pulse">Processing command... / कमांड प्रोसेस हो रहा है...</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -650,20 +671,20 @@ export default function App() {
       case 122:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#2ecc71]">Command Heard</h2>
+            <h2 className="text-2xl mb-6 uppercase tracking-[2px] text-[#2ecc71]">Command Heard</h2>
             <p className="text-[10px] mb-4 opacity-70 uppercase tracking-widest text-[#2ecc71]">कमांड सुना गया</p>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#2ecc71] mb-6 bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20"/><path d="M17 17l-5 5-5-5"/></svg>
             </motion.div>
-            <p className="text-base opacity-90 font-bold tracking-wider text-[#2ecc71]">WITHDRAW CASH</p>
+            <p className="text-lg opacity-90 font-bold tracking-wider text-[#2ecc71]">WITHDRAW CASH</p>
             <p className="text-[10px] opacity-70 uppercase tracking-widest text-[#2ecc71]">नकद निकासी</p>
           </div>
         );
       case 123:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Amount?</h2>
-            <p className="opacity-80 text-sm mb-10">कृपया राशि बताएं</p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Amount?</h2>
+            <p className="opacity-80 text-base mb-10">कृपया राशि बताएं</p>
             <div className="flex space-x-2 items-center justify-center h-16">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div 
@@ -673,7 +694,7 @@ export default function App() {
                 ></div>
               ))}
             </div>
-            <p className="text-xs opacity-70 mt-10 animate-pulse text-[#f1c40f]">Listening... / सुन रहा है...</p>
+            <p className="text-sm opacity-70 mt-10 animate-pulse text-[#f1c40f]">Listening... / सुन रहा है...</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -682,8 +703,8 @@ export default function App() {
       case 124:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Amount?</h2>
-            <p className="opacity-80 text-sm mb-10">कृपया राशि बताएं</p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Amount?</h2>
+            <p className="opacity-80 text-base mb-10">कृपया राशि बताएं</p>
             <div className="flex space-x-2 items-center justify-center h-16">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div 
@@ -693,7 +714,7 @@ export default function App() {
                 ></div>
               ))}
             </div>
-            <p className="text-xs opacity-90 mt-10 text-[#f1c40f]">"Five hundred" / "पांच सौ"</p>
+            <p className="text-sm opacity-90 mt-10 text-[#f1c40f]">"Five hundred" / "पांच सौ"</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -702,9 +723,9 @@ export default function App() {
       case 125:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
+            <h2 className="text-2xl mb-6 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
             <div className="mt-8 w-[40px] h-[40px] border-[4px] border-white/10 border-t-[#f1c40f] rounded-full animate-spin"></div>
-            <p className="text-sm opacity-90 mt-8 text-[#f1c40f] animate-pulse">Processing amount... / राशि प्रोसेस हो रही है...</p>
+            <p className="text-base opacity-90 mt-8 text-[#f1c40f] animate-pulse">Processing amount... / राशि प्रोसेस हो रही है...</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -713,21 +734,21 @@ export default function App() {
       case 126:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#3498db]">Amount Understood</h2>
+            <h2 className="text-2xl mb-6 uppercase tracking-[2px] text-[#3498db]">Amount Understood</h2>
             <p className="text-[10px] mb-4 opacity-70 uppercase tracking-widest text-[#3498db]">राशि समझी गई</p>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#3498db] mb-6 bg-[#3498db]/10 p-5 rounded-full border border-[#3498db]/30">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20"/><path d="M17 17l-5 5-5-5"/></svg>
             </motion.div>
-            <p className="text-2xl font-bold tracking-wider text-[#3498db]">₹500</p>
+            <p className="text-3xl font-bold tracking-wider text-[#3498db]">₹500</p>
           </div>
         );
       case 13:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#2ecc71]">Transaction Complete</h2>
+            <h2 className="text-2xl mb-4 uppercase tracking-[2px] text-[#2ecc71]">Transaction Complete</h2>
             <p className="text-[10px] mb-6 opacity-70 uppercase tracking-widest text-[#2ecc71]">लेन-देन पूरा हुआ</p>
-            <p className="opacity-80 text-sm mb-2">Please take your card</p>
-            <p className="opacity-80 text-sm mb-4">कृपया अपना कार्ड लें</p>
+            <p className="opacity-80 text-base mb-2">Please take your card</p>
+            <p className="opacity-80 text-base mb-4">कृपया अपना कार्ड लें</p>
             <div className="text-[#f1c40f] animate-pulse mt-6">
               <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20"/><path d="M17 17l-5 5-5-5"/></svg>
             </div>
@@ -736,19 +757,19 @@ export default function App() {
       case 14:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#2ecc71]">Thank You</h2>
-            <p className="opacity-80 text-sm mb-6">धन्यवाद</p>
-            <p className="opacity-80 text-sm mb-1 uppercase tracking-[1px] text-[#2ecc71]">Transaction Complete</p>
-            <p className="opacity-80 text-xs text-[#2ecc71]">लेन-देन सफल रहा</p>
+            <h2 className="text-2xl mb-2 uppercase tracking-[2px] text-[#2ecc71]">Thank You</h2>
+            <p className="opacity-80 text-base mb-6">धन्यवाद</p>
+            <p className="opacity-80 text-base mb-1 uppercase tracking-[1px] text-[#2ecc71]">Transaction Complete</p>
+            <p className="opacity-80 text-sm text-[#2ecc71]">लेन-देन सफल रहा</p>
           </div>
         );
       case 15:
         return (
           <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
-            <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#00d4ff]">Insert Card</h2>
-            <p className="opacity-80 text-sm mb-4">कार्ड डालें</p>
+            <h2 className="text-2xl mb-4 uppercase tracking-[2px] text-[#00d4ff]">Insert Card</h2>
+            <p className="opacity-80 text-base mb-4">कार्ड डालें</p>
             <div className="mt-8 w-[40px] h-[40px] border-[4px] border-white/10 border-t-[#00d4ff] rounded-full animate-spin"></div>
-            <p className="text-xs text-[#00d4ff] mt-4 animate-pulse uppercase tracking-widest">Processing...</p>
+            <p className="text-sm text-[#00d4ff] mt-4 animate-pulse uppercase tracking-widest">Processing...</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
                <SidebarActionRight text="Cancel" subtext="रद्द करें" isCancel />
             </div>
@@ -760,13 +781,16 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#121212] flex items-center justify-center p-4">
-      <div className="w-full max-w-[1100px] min-h-[800px] bg-atm-body rounded-[40px] p-6 md:p-10 shadow-[inset_0_0_50px_rgba(0,0,0,0.5),auto_30px_60px_rgba(0,0,0,0.8)] border-[4px] border-[#1a1a1a] grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-6 md:gap-8">
+    <div className="w-screen h-screen bg-[#121212] flex items-center justify-center m-0 p-0 overflow-hidden">
+      <div 
+        ref={containerRef}
+        className="w-[1100px] h-[920px] bg-atm-body rounded-[40px] p-10 shadow-[inset_0_0_50px_rgba(0,0,0,0.5),auto_30px_60px_rgba(0,0,0,0.8)] border-[4px] border-[#1a1a1a] grid grid-cols-[1fr_1.5fr] gap-8 shrink-0 origin-center"
+      >
         
         {/* Upper Section */}
-        <div className="md:col-span-2 flex flex-col md:flex-row items-center justify-center gap-[40px]">
+        <div className="col-span-2 flex flex-row items-center justify-center gap-[40px]">
           {/* Left Buttons */}
-          <div className="hidden md:flex flex-col justify-between h-[460px] py-6 relative z-20 mt-[30px]">
+          <div className="flex flex-col justify-between h-[460px] py-6 relative z-20 mt-[30px]">
             {['L1', 'L2', 'L3', 'L4'].map((btn) => {
               const isEnabled = isEnabledLeft(btn);
               return (
@@ -785,8 +809,8 @@ export default function App() {
           </div>
 
           {/* Screen Wrapper */}
-          <div className="flex-grow w-full md:w-[700px] h-[540px] md:h-[540px] bg-[#0a0a0a] border-[12px] md:border-[16px] border-atm-bezel rounded-xl relative overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.8),0_10px_30px_rgba(0,0,0,0.5)]">
-            <div className="w-full h-full bg-[linear-gradient(to_bottom,#0a192f,#020617)] p-4 md:p-8 flex flex-col items-center justify-center text-center font-mono text-text-primary custom-text-shadow relative shadow-[inset_0_0_40px_rgba(0,0,0,0.6)]">
+          <div className="flex-grow w-[700px] h-[540px] bg-[#0a0a0a] border-[16px] border-atm-bezel rounded-xl relative overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.8),0_10px_30px_rgba(0,0,0,0.5)]">
+            <div className="w-full h-full bg-[linear-gradient(to_bottom,#0a192f,#020617)] p-8 flex flex-col items-center justify-center text-center font-mono text-text-primary custom-text-shadow relative shadow-[inset_0_0_40px_rgba(0,0,0,0.6)]">
               {/* Subtle Grid Background */}
               <div className="absolute inset-0 pointer-events-none opacity-[0.05]" style={{ backgroundImage: 'linear-gradient(#00ffcc 1px, transparent 1px), linear-gradient(90deg, #00ffcc 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
               
@@ -804,7 +828,7 @@ export default function App() {
               </AnimatePresence>
 
               {/* Status bar */}
-              <div className="absolute bottom-0 left-0 w-full bg-black/40 px-4 py-2 text-[0.65rem] md:text-[0.7rem] flex justify-between text-[rgba(0,212,255,0.6)] uppercase tracking-wider font-sans">
+              <div className="absolute bottom-0 left-0 w-full bg-black/40 px-4 py-2 text-sm flex justify-between text-[rgba(0,212,255,0.6)] uppercase tracking-wider font-sans">
                 <span>Secure Connection: Active</span>
                 <span>BTB-ATM-8942-MUMBAI</span>
               </div>
@@ -814,7 +838,7 @@ export default function App() {
           </div>
 
           {/* Right Buttons */}
-          <div className="hidden md:flex flex-col justify-between h-[460px] py-6 relative z-20 mt-[30px]">
+          <div className="flex flex-col justify-between h-[460px] py-6 relative z-20 mt-[30px]">
             {['R1', 'R2', 'R3', 'R4'].map((btn) => {
               const isEnabled = isEnabledRight(btn);
               return (
@@ -837,39 +861,39 @@ export default function App() {
         </div>
 
         {/* Lower Section */}
-        <div className="md:col-span-2 grid grid-cols-1 lg:grid-cols-[2fr_1.2fr] gap-8 md:gap-10 pt-4 md:pt-6">
+        <div className="col-span-2 grid grid-cols-[2fr_1.2fr] gap-10 pt-0">
           {/* Keypad */}
-          <div className="grid grid-cols-3 grid-rows-4 gap-3 md:gap-[15px] justify-center bg-keypad-bg p-4 md:p-6 rounded-xl border-[2px] border-[#333] justify-self-center lg:justify-self-end w-fit">
+          <div className="grid grid-cols-3 grid-rows-4 gap-[10px] justify-center bg-keypad-bg p-4 rounded-xl border-[2px] border-[#333] justify-self-center justify-self-end w-fit">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
               <button
                 key={num}
                 onClick={() => pressKey(num.toString())}
-                className="w-[60px] h-[45px] md:w-[70px] md:h-[50px] bg-[#444] border-none rounded md:rounded-[4px] text-white text-lg font-bold cursor-pointer shadow-[0_4px_#222] active:translate-y-[2px] active:shadow-[0_2px_#111] flex items-center justify-center hover:bg-[#555] hover:shadow-[0_4px_#333] transition-all"
+                className="w-[60px] h-[40px] bg-[#444] border-none rounded-[4px] text-white text-xl font-bold cursor-pointer shadow-[0_4px_#222] active:translate-y-[2px] active:shadow-[0_2px_#111] flex items-center justify-center hover:bg-[#555] hover:shadow-[0_4px_#333] transition-all"
               >
                 {num}
             </button>
             ))}
             <button
               onClick={pressClear}
-              className="w-[60px] h-[45px] md:w-[70px] md:h-[50px] bg-[#e74c3c] border-none rounded md:rounded-[4px] text-white text-sm md:text-base font-bold cursor-pointer shadow-[0_4px_#c0392b] active:translate-y-[2px] active:shadow-[0_2px_#962d22] flex items-center justify-center hover:bg-[#c0392b] transition-all"
+              className="w-[60px] h-[40px] bg-[#e74c3c] border-none rounded-[4px] text-white text-lg font-bold cursor-pointer shadow-[0_4px_#c0392b] active:translate-y-[2px] active:shadow-[0_2px_#962d22] flex items-center justify-center hover:bg-[#c0392b] transition-all"
             >
               DEL
             </button>
             <button
               onClick={() => pressKey('0')}
-              className="w-[60px] h-[45px] md:w-[70px] md:h-[50px] bg-[#444] border-none rounded md:rounded-[4px] text-white text-lg font-bold cursor-pointer shadow-[0_4px_#222] active:translate-y-[2px] active:shadow-[0_2px_#111] flex items-center justify-center hover:bg-[#555] transition-all"
+              className="w-[60px] h-[40px] bg-[#444] border-none rounded-[4px] text-white text-xl font-bold cursor-pointer shadow-[0_4px_#222] active:translate-y-[2px] active:shadow-[0_2px_#111] flex items-center justify-center hover:bg-[#555] transition-all"
             >
               0
             </button>
             <button
               onClick={pressClearAll}
-              className="w-[60px] h-[45px] md:w-[70px] md:h-[50px] bg-[#f1c40f] border-none rounded md:rounded-[4px] text-white text-sm md:text-base font-bold cursor-pointer shadow-[0_4px_#f39c12] active:translate-y-[2px] active:shadow-[0_2px_#e67e22] flex items-center justify-center hover:bg-[#f39c12] transition-all"
+              className="w-[60px] h-[40px] bg-[#f1c40f] border-none rounded-[4px] text-white text-lg font-bold cursor-pointer shadow-[0_4px_#f39c12] active:translate-y-[2px] active:shadow-[0_2px_#e67e22] flex items-center justify-center hover:bg-[#f39c12] transition-all"
             >
               CLR
             </button>
             <button
               onClick={pressEnter}
-              className="col-span-3 w-full h-[45px] md:h-[50px] bg-[#2ecc71] border-none rounded md:rounded-[4px] text-white text-sm md:text-lg font-bold cursor-pointer shadow-[0_4px_#27ae60] active:translate-y-[2px] active:shadow-[0_2px_#2ecc71] flex items-center justify-center hover:bg-[#27ae60] transition-all tracking-wider"
+              className="col-span-3 w-full h-[40px] bg-[#2ecc71] border-none rounded-[4px] text-white text-xl font-bold cursor-pointer shadow-[0_4px_#27ae60] active:translate-y-[2px] active:shadow-[0_2px_#2ecc71] flex items-center justify-center hover:bg-[#27ae60] transition-all tracking-wider"
             >
               ENTER
             </button>
@@ -878,7 +902,7 @@ export default function App() {
           {/* Card Slot Area */}
           <div className="flex flex-col gap-4 md:gap-5 items-center lg:items-start w-full lg:pl-10">
             <div className="w-full flex flex-col items-center lg:items-end lg:pr-10 relative">
-              <div className="text-[0.6rem] text-[#95a5a6] mb-2 font-bold tracking-widest text-[#7f8c8d]">
+              <div className="text-xs text-[#95a5a6] mb-2 font-bold tracking-widest text-[#7f8c8d]">
                 CARD READER
               </div>
               <div 
@@ -927,7 +951,7 @@ export default function App() {
             </div>
 
             <div className="w-full flex flex-col items-center lg:items-end lg:pr-6 md:mt-8 mt-4 relative pt-6 z-10">
-              <div className="text-[0.6rem] text-[#95a5a6] mb-2 font-bold tracking-widest text-[#7f8c8d]">
+              <div className="text-xs text-[#95a5a6] mb-2 font-bold tracking-widest text-[#7f8c8d]">
                 CASH DISPENSER
               </div>
               <div className="w-[260px] md:w-[300px] h-[12px] md:h-[15px] bg-[#111] rounded-[2px] border-[2px] border-[#444] shadow-[inset_0_2px_5px_rgba(0,0,0,0.8)] relative z-20"></div>
@@ -945,7 +969,7 @@ export default function App() {
                        <span className="w-16 h-1 bg-white/30 rounded-full"></span>
                        <span className="w-20 h-1 bg-white/30 rounded-full"></span>
                      </div>
-                     <span className="text-white/90 font-mono font-bold text-lg relative z-10 px-4 py-1 rounded-sm bg-black/20 border border-black/10">
+                     <span className="text-white/90 font-mono font-bold text-xl relative z-10 px-4 py-1 rounded-sm bg-black/20 border border-black/10">
                        TAKE CASH
                      </span>
                   </motion.div>

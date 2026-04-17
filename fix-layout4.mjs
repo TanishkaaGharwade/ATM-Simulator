@@ -1,0 +1,33 @@
+import { readFileSync, writeFileSync } from 'fs';
+let code = readFileSync('src/App.tsx', 'utf-8');
+
+code = code.replace(/text-sm md:text-base/g, 'text-base');
+code = code.replace(/md:text-base/g, 'text-base');
+code = code.replace(/md:text-lg/g, 'text-lg');
+code = code.replace(/md:text-xl/g, 'text-xl');
+code = code.replace(/md:text-2xl/g, 'text-2xl');
+code = code.replace(/md:text-xs/g, 'text-xs');
+code = code.replace(/md:text-\[12px\]/g, 'text-[12px]');
+code = code.replace(/md:text-\[13px\]/g, 'text-[13px]');
+code = code.replace(/md:flex/g, 'flex');
+code = code.replace(/md:w-\[150px\]/g, 'w-[150px]');
+code = code.replace(/md:w-\[180px\]/g, 'w-[180px]');
+code = code.replace(/md:w-\[100px\]/g, 'w-[100px]');
+code = code.replace(/md:w-10/g, 'w-10');
+code = code.replace(/md:h-10/g, 'h-10');
+code = code.replace(/md:mb-3/g, 'mb-3');
+code = code.replace(/md:mb-4/g, 'mb-4');
+code = code.replace(/md:pl-4/g, 'pl-4');
+code = code.replace(/md:ml-3/g, 'ml-3');
+code = code.replace(/md:mr-0/g, 'mr-0');
+code = code.replace(/md:px-8/g, 'px-8');
+code = code.replace(/md:px-3/g, 'px-3');
+code = code.replace(/md:pb-\[140px\]/g, 'pb-[140px]');
+code = code.replace(/md:-top-6/g, '-top-6');
+code = code.replace(/md:top-2/g, 'top-2');
+code = code.replace(/md:col-span-2/g, 'col-span-2');
+code = code.replace(/lg:justify-self-end/g, 'justify-self-end');
+code = code.replace(/lg:justify-self-start/g, 'justify-self-start');
+code = code.replace(/rounded rounded-\[4px\]/g, 'rounded-[4px]');
+
+writeFileSync('src/App.tsx', code);
