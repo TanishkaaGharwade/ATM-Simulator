@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Building2 } from 'lucide-react';
+import { Building2, Fingerprint } from 'lucide-react';
 
 const playBeep = () => {
   try {
@@ -240,7 +240,7 @@ export default function App() {
     if (step === 1) {
       if (btnId === 'L2') handleInsertCardSequence();
       if (btnId === 'R2') { setIsUpiFlow(true); nextStep(10); } // UPI
-      if (btnId === 'R3') nextStep(11); // Biometric
+      if (btnId === 'L3') nextStep(11); // Biometric
     }
     if (step === 3) {
       if (btnId === 'L1') nextStep(7); // Balance
@@ -260,29 +260,35 @@ export default function App() {
   };
 
   const isEnabledLeft = (btn: string) => {
-    if (step === 1 && btn === 'L2') return true;
+    if (step === 1 && (btn === 'L2' || btn === 'L3')) return true;
     if (step === 3 && (btn === 'L1' || btn === 'L2')) return true;
     return false;
   };
 
   const isEnabledRight = (btn: string) => {
-    if (step === 1 && (btn === 'R2' || btn === 'R3')) return true;
+    if (step === 1 && btn === 'R2') return true;
     if (step === 3 && (btn === 'R1' || btn === 'R3' || btn === 'R4')) return true;
     if ([4, 7, 8, 10, 101, 102, 11, 111, 112, 113, 12, 120, 121, 122, 123, 124, 125, 126, 15].includes(step) && btn === 'R4') return true;
     return false;
   };
 
   const SidebarActionLeft = ({ text, subtext }: { text: string, subtext?: string }) => (
-    <div className="text-left font-bold flex flex-col justify-center">
-      <span className="flex items-center"><span className="mr-2 text-text-primary">◀</span> <span className="text-xs md:text-sm">{text}</span></span>
-      {subtext && <span className="text-[10px] ml-5 opacity-80">{subtext}</span>}
+    <div className="flex items-center group-hover:text-white transition-colors duration-200 justify-between w-[140px] md:w-[180px]">
+      <div className="text-xl hidden md:flex items-center justify-start w-5 text-text-primary">◀</div>
+      <div className="flex flex-col text-left flex-1 ml-1 md:ml-3">
+         <span className="text-sm md:text-base tracking-wide text-white uppercase font-bold">{text}</span>
+         {subtext && <span className="text-xs md:text-[13px] opacity-90 text-text-primary tracking-wide mt-0.5">{subtext}</span>}
+      </div>
     </div>
   );
 
   const SidebarActionRight = ({ text, subtext, isCancel = false }: { text: string, subtext?: string, isCancel?: boolean }) => (
-    <div className={`text-right font-bold flex flex-col items-end justify-center ${isCancel ? 'text-[#ff4757]' : ''}`}>
-      <span className="flex items-center"><span className="text-xs md:text-sm">{text}</span> <span className={`ml-2 ${isCancel ? 'text-[#ff4757]' : 'text-text-primary'}`}>▶</span></span>
-      {subtext && <span className="text-[10px] mr-5 opacity-80">{subtext}</span>}
+    <div className="flex items-center group-hover:text-white transition-colors duration-200 justify-between w-[140px] md:w-[180px]">
+      <div className={`flex flex-col text-left flex-1 pl-2 md:pl-4 ${isCancel ? 'text-[#ff4757]' : 'text-white'}`}>
+         <span className="text-sm md:text-base tracking-wide uppercase font-bold">{text}</span>
+         {subtext && <span className={`text-xs md:text-[13px] opacity-90 tracking-wide mt-0.5 ${isCancel ? '' : 'text-text-primary'}`}>{subtext}</span>}
+      </div>
+      <div className={`text-xl hidden md:flex items-center justify-end w-5 mr-1 md:mr-0 ${isCancel ? 'text-[#ff4757]' : 'text-text-primary'}`}>▶</div>
     </div>
   );
 
@@ -291,23 +297,24 @@ export default function App() {
       case 1:
         return (
           <div className="w-full h-full relative flex flex-col items-center justify-center">
-            <div className="flex flex-col items-center text-center z-0">
-              <Building2 className="w-8 h-8 mb-1 text-text-primary" />
-              <h2 className="text-xl md:text-2xl mb-0 tracking-[2px] font-bold">
+            <div className="absolute -top-4 md:-top-6 flex flex-col items-center text-center z-0 w-full">
+              <Building2 className="w-8 h-8 md:w-10 md:h-10 mb-2 md:mb-3 text-text-primary drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] mx-auto" />
+              <h2 className="text-xl md:text-2xl mb-1 tracking-[3px] font-bold text-white leading-none">
                 BHARAT TRUST BANK
               </h2>
-              <h3 className="text-[10px] mb-4 tracking-[2px] opacity-80">
+              <h3 className="text-[10px] md:text-xs mb-3 md:mb-4 tracking-[3px] opacity-90 text-text-primary leading-none">
                 भारत ट्रस्ट बैंक
               </h3>
-              <p className="text-sm font-bold text-white mb-1 uppercase tracking-wide">
+              <div className="w-16 h-0.5 bg-text-primary/30 my-2 mx-auto"></div>
+              <p className="text-base md:text-lg font-bold text-white mb-0.5 uppercase tracking-widest mt-1">
                 Select Login Method
               </p>
-              <p className="text-[10px] opacity-80 uppercase tracking-widest text-text-primary mt-1">
+              <p className="text-xs md:text-sm opacity-90 uppercase tracking-widest text-text-primary mt-1">
                 लॉगिन विधि चुनें
               </p>
             </div>
             
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[320px] py-6 px-4 md:px-8 flex flex-col justify-between pointer-events-none z-10">
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[460px] py-6 px-2 md:px-3 flex flex-col justify-between pointer-events-none z-10 mt-[30px]">
                {/* Row 1: L1, R1 */}
                <div className="flex justify-between w-full h-[40px] items-center">
                  <div>{isEnabledLeft('L1') && <SidebarActionLeft text="N/A" />}</div>
@@ -320,8 +327,8 @@ export default function App() {
                </div>
                {/* Row 3: L3, R3 */}
                <div className="flex justify-between w-full h-[40px] items-center">
-                 <div>{isEnabledLeft('L3') && <SidebarActionLeft text="N/A" />}</div>
-                 <div>{isEnabledRight('R3') && <SidebarActionRight text="Biometric" subtext="बायोमेट्रिक लॉगिन" />}</div>
+                 <div>{isEnabledLeft('L3') && <SidebarActionLeft text="Biometric" subtext="बायोमेट्रिक लॉगिन" />}</div>
+                 <div>{isEnabledRight('R3') && <SidebarActionRight text="N/A" />}</div>
                </div>
                {/* Row 4: L4, R4 */}
                <div className="flex justify-between w-full h-[40px] items-center">
@@ -333,7 +340,7 @@ export default function App() {
         );
       case 2:
         return (
-          <div className="flex flex-col items-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl md:text-2xl mb-2 uppercase tracking-[2px]">Enter PIN</h2>
             <p className="opacity-80 text-sm">पिन दर्ज करें</p>
             <div className="text-[2.5rem] tracking-[15px] my-5 text-white h-12 flex items-center">
@@ -350,12 +357,13 @@ export default function App() {
       case 3:
         return (
           <div className="w-full h-full relative flex flex-col items-center justify-center">
-            <div className="flex flex-col items-center text-center z-0">
-              <h2 className="text-xl mb-1 uppercase tracking-[1px] text-center">Select Option</h2>
-              <p className="opacity-80 text-xs text-center">विकल्प चुनें</p>
+            <div className="absolute top-0 md:top-2 flex flex-col items-center text-center z-0 w-full">
+              <h2 className="text-lg md:text-xl mb-0.5 uppercase tracking-[2px] font-bold text-white leading-none">Select Option</h2>
+              <p className="text-[10px] opacity-90 tracking-[2px] text-text-primary leading-none mt-1 mb-1.5">विकल्प चुनें</p>
+              <div className="w-12 h-0.5 bg-text-primary/30"></div>
             </div>
             
-            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[320px] py-6 px-4 md:px-8 flex flex-col justify-between pointer-events-none z-10">
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-[460px] py-6 px-2 md:px-3 flex flex-col justify-between pointer-events-none z-10 mt-[30px]">
                {/* Row 1: L1, R1 */}
                <div className="flex justify-between w-full h-[40px] items-center">
                  <div>{isEnabledLeft('L1') && <SidebarActionLeft text="Balance" subtext="शेष राशि" />}</div>
@@ -368,7 +376,7 @@ export default function App() {
                </div>
                {/* Row 3: L3, R3 */}
                <div className="flex justify-between w-full h-[40px] items-center">
-                 <div>{isEnabledLeft('L3') && <SidebarActionLeft text="Biometric" subtext="बायोमेट्रिक" />}</div>
+                 <div>{isEnabledLeft('L3') && <SidebarActionLeft text="N/A" />}</div>
                  <div>{isEnabledRight('R3') && <SidebarActionRight text="Voice Assist" subtext="आवाज़ सहायता" />}</div>
                </div>
                {/* Row 4: L4, R4 */}
@@ -381,7 +389,7 @@ export default function App() {
         );
       case 4:
         return (
-          <div className="flex flex-col items-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-1 uppercase tracking-[2px] text-center">Amount</h2>
             <p className="opacity-80 text-sm mb-4">राशि दर्ज करें</p>
             <div className="text-4xl my-4 border-b-2 border-text-primary px-8 pb-3 text-text-primary bg-[#00ffcc]/5 rounded-t">
@@ -420,7 +428,7 @@ export default function App() {
         );
       case 6:
         return (
-          <div className="flex flex-col items-center text-center h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center h-[460px] justify-center">
             <h2 className="text-xl mb-1 uppercase tracking-[2px] text-[#2ecc71]">
               Transaction Successful
             </h2>
@@ -451,7 +459,7 @@ export default function App() {
         );
       case 7:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px]">Available Balance</h2>
             <p className="opacity-80 text-sm mb-6">उपलब्ध शेष राशि</p>
             
@@ -468,7 +476,7 @@ export default function App() {
         );
       case 8:
         return (
-          <div className="flex flex-col items-center w-full relative h-[320px] justify-start py-8">
+          <div className="flex flex-col items-center w-full relative h-[460px] justify-start py-8">
             <h2 className="text-xl mb-1 uppercase tracking-[2px]">Mini Statement</h2>
             <div className="bg-white/5 border border-white/10 w-full mt-4 p-4 rounded text-left font-mono text-xs max-h-[160px] overflow-y-auto">
               <div className="flex justify-between border-b border-white/20 pb-2 mb-2 font-bold">
@@ -489,7 +497,7 @@ export default function App() {
         );
       case 10:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#00d4ff]">UPI Checkout</h2>
             <p className="opacity-80 text-sm mb-4">स्कैन करके नकद निकालें</p>
             <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white p-2 rounded-lg mb-4 shadow-[0_0_15px_rgba(0,212,255,0.4)]">
@@ -503,7 +511,7 @@ export default function App() {
         );
       case 101:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-8 uppercase tracking-[2px] text-[#00d4ff]">UPI Checkout</h2>
             <div className="text-[#00d4ff] animate-spin mb-6">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
@@ -517,7 +525,7 @@ export default function App() {
         );
       case 102:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-8 uppercase tracking-[2px] text-[#2ecc71]">UPI Verified</h2>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#2ecc71] mb-6 bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30">
               <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
@@ -528,14 +536,14 @@ export default function App() {
         );
       case 11:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
             <p className="opacity-80 text-sm mb-6">Place your finger on the scanner<br/><span className="text-[10px] opacity-80">स्कैनर पर अपनी उंगली रखें</span></p>
             <button 
               onClick={() => { playInteract(); setStep(111); }}
               className="text-[#2ecc71] animate-pulse hover:scale-110 transition-transform cursor-pointer bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30 shadow-[0_0_15px_rgba(46,204,113,0.3)]"
             >
-              <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12A8 8 0 0 1 4 4"/><path d="M18 8a6 6 0 0 0-11-2"/><path d="M20 12A10 10 0 0 0 6.5 4.5"/><path d="M12 20a8 8 0 0 0 8-8"/><path d="M8 16a6 6 0 0 1 11-2"/><path d="M12 16a4 4 0 0 0 4-4"/></svg>
+              <Fingerprint className="w-[70px] h-[70px]" strokeWidth={1.5} />
             </button>
             <p className="text-[10px] uppercase opacity-70 mt-6 tracking-widest text-[#2ecc71]">Tap to scan <br/> स्कैन करने के लिए टैप करें</p>
             <div className="absolute bottom-[20px] right-0 translate-y-[20px]">
@@ -545,11 +553,11 @@ export default function App() {
         );
       case 111:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
             <div className="relative mb-4">
               <div className="text-[#2ecc71] opacity-50 p-5 rounded-full bg-[#2ecc71]/5 border border-[#2ecc71]/10">
-                <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12A8 8 0 0 1 4 4"/><path d="M18 8a6 6 0 0 0-11-2"/><path d="M20 12A10 10 0 0 0 6.5 4.5"/><path d="M12 20a8 8 0 0 0 8-8"/><path d="M8 16a6 6 0 0 1 11-2"/><path d="M12 16a4 4 0 0 0 4-4"/></svg>
+                <Fingerprint className="w-[70px] h-[70px]" strokeWidth={1.5} />
               </div>
               <motion.div 
                 className="absolute top-0 left-0 w-full h-[5px] bg-[#00ffcc] shadow-[0_0_15px_#00ffcc]"
@@ -566,7 +574,7 @@ export default function App() {
         );
       case 112:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-8 uppercase tracking-[2px] text-[#2ecc71]">Aadhaar Biometric</h2>
             <div className="text-[#2ecc71] animate-spin mb-6">
               <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
@@ -577,7 +585,7 @@ export default function App() {
         );
       case 113:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#2ecc71]">Authentication Successful</h2>
             <p className="text-[10px] mb-6 opacity-70 uppercase tracking-widest text-[#2ecc71]">प्रमाणीकरण सफल</p>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#2ecc71] mb-6 bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30">
@@ -589,7 +597,7 @@ export default function App() {
         );
       case 12:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
             <p className="opacity-80 text-sm mb-10">बोलकर सहायता प्राप्त करें</p>
             <div className="flex space-x-2 items-center justify-center h-16">
@@ -609,7 +617,7 @@ export default function App() {
         );
       case 120:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
             <p className="opacity-80 text-sm mb-10">बोलकर सहायता प्राप्त करें</p>
             <div className="flex space-x-2 items-center justify-center h-16">
@@ -630,7 +638,7 @@ export default function App() {
         );
       case 121:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
             <div className="mt-8 w-[40px] h-[40px] border-[4px] border-white/10 border-t-[#f1c40f] rounded-full animate-spin"></div>
             <p className="text-sm opacity-90 mt-8 text-[#f1c40f] animate-pulse">Processing command... / कमांड प्रोसेस हो रहा है...</p>
@@ -641,7 +649,7 @@ export default function App() {
         );
       case 122:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#2ecc71]">Command Heard</h2>
             <p className="text-[10px] mb-4 opacity-70 uppercase tracking-widest text-[#2ecc71]">कमांड सुना गया</p>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#2ecc71] mb-6 bg-[#2ecc71]/10 p-5 rounded-full border border-[#2ecc71]/30">
@@ -653,7 +661,7 @@ export default function App() {
         );
       case 123:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Amount?</h2>
             <p className="opacity-80 text-sm mb-10">कृपया राशि बताएं</p>
             <div className="flex space-x-2 items-center justify-center h-16">
@@ -673,7 +681,7 @@ export default function App() {
         );
       case 124:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#f1c40f]">Amount?</h2>
             <p className="opacity-80 text-sm mb-10">कृपया राशि बताएं</p>
             <div className="flex space-x-2 items-center justify-center h-16">
@@ -693,7 +701,7 @@ export default function App() {
         );
       case 125:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#f1c40f]">Voice Assist</h2>
             <div className="mt-8 w-[40px] h-[40px] border-[4px] border-white/10 border-t-[#f1c40f] rounded-full animate-spin"></div>
             <p className="text-sm opacity-90 mt-8 text-[#f1c40f] animate-pulse">Processing amount... / राशि प्रोसेस हो रही है...</p>
@@ -704,7 +712,7 @@ export default function App() {
         );
       case 126:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-6 uppercase tracking-[2px] text-[#3498db]">Amount Understood</h2>
             <p className="text-[10px] mb-4 opacity-70 uppercase tracking-widest text-[#3498db]">राशि समझी गई</p>
             <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="text-[#3498db] mb-6 bg-[#3498db]/10 p-5 rounded-full border border-[#3498db]/30">
@@ -715,7 +723,7 @@ export default function App() {
         );
       case 13:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#2ecc71]">Transaction Complete</h2>
             <p className="text-[10px] mb-6 opacity-70 uppercase tracking-widest text-[#2ecc71]">लेन-देन पूरा हुआ</p>
             <p className="opacity-80 text-sm mb-2">Please take your card</p>
@@ -727,7 +735,7 @@ export default function App() {
         );
       case 14:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-2 uppercase tracking-[2px] text-[#2ecc71]">Thank You</h2>
             <p className="opacity-80 text-sm mb-6">धन्यवाद</p>
             <p className="opacity-80 text-sm mb-1 uppercase tracking-[1px] text-[#2ecc71]">Transaction Complete</p>
@@ -736,7 +744,7 @@ export default function App() {
         );
       case 15:
         return (
-          <div className="flex flex-col items-center text-center w-full relative h-[320px] justify-center">
+          <div className="flex flex-col items-center text-center w-full relative h-[460px] justify-center">
             <h2 className="text-xl mb-4 uppercase tracking-[2px] text-[#00d4ff]">Insert Card</h2>
             <p className="opacity-80 text-sm mb-4">कार्ड डालें</p>
             <div className="mt-8 w-[40px] h-[40px] border-[4px] border-white/10 border-t-[#00d4ff] rounded-full animate-spin"></div>
@@ -753,23 +761,23 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#121212] flex items-center justify-center p-4">
-      <div className="w-full max-w-[950px] min-h-[700px] bg-atm-body rounded-[40px] p-6 md:p-10 shadow-[inset_0_0_50px_rgba(0,0,0,0.5),auto_30px_60px_rgba(0,0,0,0.8)] border-[4px] border-[#1a1a1a] grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-6 md:gap-8">
+      <div className="w-full max-w-[1100px] min-h-[800px] bg-atm-body rounded-[40px] p-6 md:p-10 shadow-[inset_0_0_50px_rgba(0,0,0,0.5),auto_30px_60px_rgba(0,0,0,0.8)] border-[4px] border-[#1a1a1a] grid grid-cols-1 md:grid-cols-[1fr_1.5fr] gap-6 md:gap-8">
         
         {/* Upper Section */}
-        <div className="md:col-span-2 flex flex-col md:flex-row items-center justify-center gap-5">
+        <div className="md:col-span-2 flex flex-col md:flex-row items-center justify-center gap-[40px]">
           {/* Left Buttons */}
-          <div className="hidden md:flex flex-col justify-between h-[320px] py-6">
+          <div className="hidden md:flex flex-col justify-between h-[460px] py-6 relative z-20 mt-[30px]">
             {['L1', 'L2', 'L3', 'L4'].map((btn) => {
               const isEnabled = isEnabledLeft(btn);
               return (
                 <button
                   key={btn}
-                  className={`w-[50px] h-[40px] bg-gradient-to-br from-button-metallic to-[#636e72] rounded-[4px] border border-[#2c3e50] shadow-[2px_2px_5px_rgba(0,0,0,0.3)] ${isEnabled ? 'cursor-pointer hover:brightness-110 active:translate-y-[2px] active:shadow-[1px_1px_2px_rgba(0,0,0,0.3)]' : 'opacity-50 cursor-not-allowed'} relative group transition-all`}
+                  className={`w-[50px] h-[40px] bg-gradient-to-tr from-[#555] to-[#7f8c8d] rounded-sm border-y border-x-4 border-r-[#95a5a6] border-l-[#333] border-y-[#444] shadow-[0_4px_6px_rgba(0,0,0,0.5)] ${isEnabled ? 'cursor-pointer hover:brightness-125 focus:brightness-125 active:translate-y-[2px] active:shadow-[0_2px_4px_rgba(0,0,0,0.5)]' : 'opacity-40 cursor-not-allowed grayscale'} relative group transition-all duration-150`}
                   onClick={() => isEnabled && handleSideBtn(btn)}
                   disabled={!isEnabled}
                 >
                   {isEnabled && (
-                    <div className="absolute -right-10 top-1/2 -translate-y-1/2 w-4 h-4 bg-text-primary rounded-full animate-pulse blur-[2px]"></div>
+                    <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#00ffcc] rounded-full animate-pulse blur-[1px] shadow-[0_0_10px_#00ffcc]"></div>
                   )}
                 </button>
               );
@@ -777,8 +785,11 @@ export default function App() {
           </div>
 
           {/* Screen Wrapper */}
-          <div className="flex-grow w-full md:w-auto h-[400px] md:h-[380px] bg-[#111] border-[10px] md:border-[15px] border-atm-bezel rounded-xl relative overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-            <div className="w-full h-full bg-screen-bg p-4 md:p-8 flex flex-col items-center justify-center text-center font-mono text-text-primary custom-text-shadow relative">
+          <div className="flex-grow w-full md:w-[700px] h-[540px] md:h-[540px] bg-[#0a0a0a] border-[12px] md:border-[16px] border-atm-bezel rounded-xl relative overflow-hidden shadow-[inset_0_0_20px_rgba(0,0,0,0.8),0_10px_30px_rgba(0,0,0,0.5)]">
+            <div className="w-full h-full bg-[linear-gradient(to_bottom,#0a192f,#020617)] p-4 md:p-8 flex flex-col items-center justify-center text-center font-mono text-text-primary custom-text-shadow relative shadow-[inset_0_0_40px_rgba(0,0,0,0.6)]">
+              {/* Subtle Grid Background */}
+              <div className="absolute inset-0 pointer-events-none opacity-[0.05]" style={{ backgroundImage: 'linear-gradient(#00ffcc 1px, transparent 1px), linear-gradient(90deg, #00ffcc 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
+              
               <AnimatePresence mode="wait">
                 <motion.div
                   key={step}
@@ -803,21 +814,21 @@ export default function App() {
           </div>
 
           {/* Right Buttons */}
-          <div className="hidden md:flex flex-col justify-between h-[320px] py-6">
+          <div className="hidden md:flex flex-col justify-between h-[460px] py-6 relative z-20 mt-[30px]">
             {['R1', 'R2', 'R3', 'R4'].map((btn) => {
               const isEnabled = isEnabledRight(btn);
               return (
                 <button
                   key={btn}
-                  className={`w-[50px] h-[40px] bg-gradient-to-br from-button-metallic to-[#636e72] rounded-[4px] border border-[#2c3e50] shadow-[2px_2px_5px_rgba(0,0,0,0.3)] ${isEnabled ? 'cursor-pointer hover:brightness-110 active:translate-y-[2px] active:shadow-[1px_1px_2px_rgba(0,0,0,0.3)]' : 'opacity-50 cursor-not-allowed'} relative group transition-all`}
+                  className={`w-[50px] h-[40px] bg-gradient-to-tr from-[#555] to-[#7f8c8d] rounded-sm border-y border-x-4 border-l-[#95a5a6] border-r-[#333] border-y-[#444] shadow-[0_4px_6px_rgba(0,0,0,0.5)] ${isEnabled ? 'cursor-pointer hover:brightness-125 focus:brightness-125 active:translate-y-[2px] active:shadow-[0_2px_4px_rgba(0,0,0,0.5)]' : 'opacity-40 cursor-not-allowed grayscale'} relative group transition-all duration-150`}
                   onClick={() => isEnabled && handleSideBtn(btn)}
                   disabled={!isEnabled}
                 >
                   {isEnabled && btn !== 'R4' && (
-                    <div className="absolute -left-10 top-1/2 -translate-y-1/2 w-4 h-4 bg-text-primary rounded-full animate-pulse blur-[2px]"></div>
+                    <div className="absolute -left-8 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#00ffcc] rounded-full animate-pulse blur-[1px] shadow-[0_0_10px_#00ffcc]"></div>
                   )}
                   {isEnabled && btn === 'R4' && (
-                    <div className="absolute -left-10 top-1/2 -translate-y-1/2 w-4 h-4 bg-[#ff4757] rounded-full animate-pulse blur-[2px]"></div>
+                    <div className="absolute -left-8 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#ff4757] rounded-full animate-pulse blur-[1px] shadow-[0_0_10px_#ff4757]"></div>
                   )}
                 </button>
               );

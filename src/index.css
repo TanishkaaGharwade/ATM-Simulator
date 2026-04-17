@@ -49,7 +49,7 @@ body {
 }
 
 .custom-text-shadow {
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 5px rgba(0, 255, 204, 0.25);
 }
 
 .card-slot::after {
