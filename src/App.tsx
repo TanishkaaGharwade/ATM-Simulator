@@ -319,11 +319,11 @@ export default function App() {
         return (
           <div className="w-full h-full relative flex flex-col items-center justify-center">
             <div className="absolute -top-4 -top-6 flex flex-col items-center text-center z-0 w-full">
-              <Building2 className="w-8 h-8 w-10 h-10 mb-2 mb-3 text-text-primary drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] mx-auto" />
+              <Building2 className="w-10 h-10 mb-3 text-text-primary drop-shadow-[0_0_8px_rgba(0,255,204,0.5)] mx-auto" />
               <h2 className="text-4xl mb-1 tracking-[3px] font-bold text-white leading-none">
                 BHARAT TRUST BANK
               </h2>
-              <h3 className="text-xs text-base mb-3 mb-4 tracking-[3px] opacity-90 text-text-primary leading-none">
+              <h3 className="text-xl mb-4 tracking-[3px] opacity-90 text-text-primary leading-none">
                 भारत ट्रस्ट बैंक
               </h3>
               <div className="w-16 h-0.5 bg-text-primary/30 my-2 mx-auto"></div>
